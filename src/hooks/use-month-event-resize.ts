@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { startOfDay } from "date-fns";
 
-import type { CalendarEvent } from "@/components/calendar-types";
+import type { CalendarEvent } from "@/types/calendar-types";
 
 /** Minimum cursor movement before entering resize mode */
 const DRAG_THRESHOLD_PX = 4;
@@ -129,9 +129,9 @@ export function useMonthEventResize({
           newEnd = event.isAllDay
             ? targetDay
             : new Date(
-                targetDay.getTime() +
-                  (event.end.getTime() - startOfDay(event.end).getTime()),
-              );
+              targetDay.getTime() +
+              (event.end.getTime() - startOfDay(event.end).getTime()),
+            );
         }
       } else {
         // Left edge: extend/shrink start date. Start must be <= end.
@@ -140,7 +140,7 @@ export function useMonthEventResize({
         if (targetDay <= endDay) {
           newStart = new Date(
             targetDay.getTime() +
-              (event.start.getTime() - startOfDay(event.start).getTime()),
+            (event.start.getTime() - startOfDay(event.start).getTime()),
           );
         }
       }

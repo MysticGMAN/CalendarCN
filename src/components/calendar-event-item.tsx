@@ -15,7 +15,7 @@ import type {
   CalendarEvent,
   CalendarEventItemProps,
   EventColor,
-} from "./week-view-types";
+} from "../types/week-view-types";
 import { EventContextMenu } from "./event-context-menu";
 
 export const eventColorStyles: Record<
@@ -233,11 +233,11 @@ export function CalendarEventItem({
   const posStyle =
     overrideStart && overrideEnd
       ? computeOverrideStyle(
-          positionedEvent,
-          hourHeight,
-          overrideStart,
-          overrideEnd,
-        )
+        positionedEvent,
+        hourHeight,
+        overrideStart,
+        overrideEnd,
+      )
       : defaultStyle;
 
   const heightInPixels =
@@ -330,22 +330,22 @@ export function CalendarEventItem({
 
     const draggingStyle: React.CSSProperties = useFixed
       ? {
-          position: "fixed",
-          top: `${cursorY}px`,
-          left: `${cursorX}px`,
-          height: `${heightPx}px`,
-          width: fixedWidth != null ? `${fixedWidth}px` : "200px",
-          minHeight: "20px",
-          zIndex: 30,
-        }
+        position: "fixed",
+        top: `${cursorY}px`,
+        left: `${cursorX}px`,
+        height: `${heightPx}px`,
+        width: fixedWidth != null ? `${fixedWidth}px` : "200px",
+        minHeight: "20px",
+        zIndex: 30,
+      }
       : {
-          top: posStyle.top,
-          height: `${heightPx}px`,
-          left: `${positionedEvent.left}%`,
-          width: `${positionedEvent.width}%`,
-          minHeight: "20px",
-          zIndex: 30,
-        };
+        top: posStyle.top,
+        height: `${heightPx}px`,
+        left: `${positionedEvent.left}%`,
+        width: `${positionedEvent.width}%`,
+        minHeight: "20px",
+        zIndex: 30,
+      };
 
     return (
       <div
@@ -523,10 +523,10 @@ export function CalendarEventItem({
             isSelected
               ? "text-white dark:text-white"
               : cn(
-                  styles.text,
-                  "dark:text-white/80",
-                  eventIsPast && "opacity-60",
-                ),
+                styles.text,
+                "dark:text-white/80",
+                eventIsPast && "opacity-60",
+              ),
           )}
         >
           {event.title}
@@ -538,10 +538,10 @@ export function CalendarEventItem({
               isSelected
                 ? "text-white dark:text-white"
                 : cn(
-                    styles.text,
-                    "dark:text-white dark:mix-blend-overlay",
-                    eventIsPast && "opacity-60 dark:opacity-100",
-                  ),
+                  styles.text,
+                  "dark:text-white dark:mix-blend-overlay",
+                  eventIsPast && "opacity-60 dark:opacity-100",
+                ),
             )}
           >
             {formatEventTimeRange(displayEvent)}
@@ -943,10 +943,10 @@ export function AllDayEventItem({
           isSelected
             ? "text-white dark:text-white"
             : cn(
-                styles.text,
-                "dark:text-white/80",
-                eventIsPast && "opacity-60",
-              ),
+              styles.text,
+              "dark:text-white/80",
+              eventIsPast && "opacity-60",
+            ),
         )}
       >
         {event.title}
@@ -958,10 +958,10 @@ export function AllDayEventItem({
             isSelected
               ? "text-white dark:text-white"
               : cn(
-                  styles.text,
-                  "dark:text-white dark:mix-blend-overlay",
-                  eventIsPast && "opacity-60",
-                ),
+                styles.text,
+                "dark:text-white dark:mix-blend-overlay",
+                eventIsPast && "opacity-60",
+              ),
           )}
         >
           {formatAllDayStartTime(event.start)}

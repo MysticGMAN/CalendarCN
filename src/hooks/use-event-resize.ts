@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   CalendarEvent,
   EventResizeState,
-} from "@/components/week-view-types";
+} from "@/types/week-view-types";
 
 interface UseEventResizeOptions {
   hourHeight: number;

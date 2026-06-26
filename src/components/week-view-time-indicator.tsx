@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import type { WeekViewTimeIndicatorProps } from "./week-view-types";
+import type { WeekViewTimeIndicatorProps } from "../types/week-view-types";
 
 /**
  * Current time indicator showing time badge and horizontal lines

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import type { CalendarEvent, EventColor } from "./week-view-types";
+import type { CalendarEvent, EventColor } from "../types/week-view-types";
 
 const EVENT_COLORS: EventColor[] = [
   "red",

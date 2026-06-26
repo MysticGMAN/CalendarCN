@@ -2,7 +2,7 @@
 
 import { isPast } from "date-fns";
 import { cn } from "@/lib/utils";
-import type { CalendarEvent, EventColor } from "./calendar-types";
+import type { CalendarEvent, EventColor } from "../types/calendar-types";
 
 /** Width in pixels of the resize hotzone at each edge */
 const RESIZE_HOTZONE_PX = 6;

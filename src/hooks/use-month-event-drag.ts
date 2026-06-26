@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { addDays, differenceInCalendarDays } from "date-fns";
 
-import type { CalendarEvent } from "@/components/calendar-types";
+import type { CalendarEvent } from "@/types/calendar-types";
 
 /**
  * State of an in-progress month-view event drag operation.

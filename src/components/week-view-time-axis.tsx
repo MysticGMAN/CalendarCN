@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import type { WeekViewTimeAxisProps } from "./week-view-types";
+import type { WeekViewTimeAxisProps } from "../types/week-view-types";
 
 /**
  * Left sidebar displaying hourly time labels using CSS Grid

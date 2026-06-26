@@ -41,7 +41,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
-import type { CalendarEvent, EventColor } from "./week-view-types";
+import type { CalendarEvent, EventColor } from "../types/week-view-types";
 
 interface EventDetailPanelProps {
   event: CalendarEvent;
@@ -850,77 +850,77 @@ export function EventDetailPanel({
         event.start.getMinutes() !== 0 ||
         event.end.getHours() !== 0 ||
         event.end.getMinutes() !== 0) && (
-        <div className="flex min-w-0 items-center gap-1 px-2 text-xs">
-          {/* Start time group — Clock icon + input in one bordered container */}
-          <div
-            className={cn(
-              "flex shrink-0 items-center gap-2 rounded-sm border border-transparent px-2 py-1.5",
-              event.isAllDay
-                ? "cursor-default"
-                : "cursor-text hover:border-[#373737] has-[:focus]:border-[#242424] has-[:focus]:bg-[#242424]",
-            )}
-            onClick={
-              event.isAllDay ? undefined : () => startTimeRef.current?.focus()
-            }
-          >
-            <Clock className="size-4 shrink-0 text-[#C7C5C1] dark:text-[#595959]" />
-            <input
-              ref={startTimeRef}
-              type="text"
-              value={startTimeValue}
-              onChange={handleStartTimeChange}
-              onFocus={handleStartTimeFocus}
-              onBlur={commitStartTime}
-              onKeyDown={handleStartTimeKeyDown}
-              readOnly={event.isAllDay}
-              tabIndex={event.isAllDay ? -1 : undefined}
+          <div className="flex min-w-0 items-center gap-1 px-2 text-xs">
+            {/* Start time group — Clock icon + input in one bordered container */}
+            <div
               className={cn(
-                "w-[8ch] font-medium text-xs bg-transparent outline-none border-none p-0",
+                "flex shrink-0 items-center gap-2 rounded-sm border border-transparent px-2 py-1.5",
                 event.isAllDay
-                  ? "text-[#C7C5C1] dark:text-[#595959] pointer-events-none"
-                  : "text-foreground",
+                  ? "cursor-default"
+                  : "cursor-text hover:border-[#373737] has-[:focus]:border-[#242424] has-[:focus]:bg-[#242424]",
               )}
-            />
-          </div>
-          {/* End time group — arrow + input + duration in one bordered container */}
-          <div
-            className={cn(
-              "flex min-w-0 flex-1 items-center rounded-sm border border-transparent px-2 py-1.5",
-              event.isAllDay
-                ? "cursor-default"
-                : "cursor-text hover:border-[#373737] has-[:focus]:border-[#242424] has-[:focus]:bg-[#242424]",
-            )}
-            onClick={
-              event.isAllDay ? undefined : () => endTimeRef.current?.focus()
-            }
-          >
-            <span className="mr-2 shrink-0 text-base leading-4 text-[#C7C5C1] dark:text-[#595959]">
-              →
-            </span>
-            <input
-              ref={endTimeRef}
-              type="text"
-              value={endTimeValue}
-              onChange={handleEndTimeChange}
-              onFocus={handleEndTimeFocus}
-              onBlur={commitEndTime}
-              onKeyDown={handleEndTimeKeyDown}
-              readOnly={event.isAllDay}
-              tabIndex={event.isAllDay ? -1 : undefined}
+              onClick={
+                event.isAllDay ? undefined : () => startTimeRef.current?.focus()
+              }
+            >
+              <Clock className="size-4 shrink-0 text-[#C7C5C1] dark:text-[#595959]" />
+              <input
+                ref={startTimeRef}
+                type="text"
+                value={startTimeValue}
+                onChange={handleStartTimeChange}
+                onFocus={handleStartTimeFocus}
+                onBlur={commitStartTime}
+                onKeyDown={handleStartTimeKeyDown}
+                readOnly={event.isAllDay}
+                tabIndex={event.isAllDay ? -1 : undefined}
+                className={cn(
+                  "w-[8ch] font-medium text-xs bg-transparent outline-none border-none p-0",
+                  event.isAllDay
+                    ? "text-[#C7C5C1] dark:text-[#595959] pointer-events-none"
+                    : "text-foreground",
+                )}
+              />
+            </div>
+            {/* End time group — arrow + input + duration in one bordered container */}
+            <div
               className={cn(
-                "min-w-0 font-medium text-xs bg-transparent outline-none border-none p-0",
+                "flex min-w-0 flex-1 items-center rounded-sm border border-transparent px-2 py-1.5",
                 event.isAllDay
-                  ? "text-[#C7C5C1] dark:text-[#595959] pointer-events-none"
-                  : "text-foreground",
+                  ? "cursor-default"
+                  : "cursor-text hover:border-[#373737] has-[:focus]:border-[#242424] has-[:focus]:bg-[#242424]",
               )}
-              size={endTimeValue.length}
-            />
-            <span className="shrink-0 text-[#C7C5C1] dark:text-[#595959]">
-              {formatDuration(event.start, event.end)}
-            </span>
+              onClick={
+                event.isAllDay ? undefined : () => endTimeRef.current?.focus()
+              }
+            >
+              <span className="mr-2 shrink-0 text-base leading-4 text-[#C7C5C1] dark:text-[#595959]">
+                →
+              </span>
+              <input
+                ref={endTimeRef}
+                type="text"
+                value={endTimeValue}
+                onChange={handleEndTimeChange}
+                onFocus={handleEndTimeFocus}
+                onBlur={commitEndTime}
+                onKeyDown={handleEndTimeKeyDown}
+                readOnly={event.isAllDay}
+                tabIndex={event.isAllDay ? -1 : undefined}
+                className={cn(
+                  "min-w-0 font-medium text-xs bg-transparent outline-none border-none p-0",
+                  event.isAllDay
+                    ? "text-[#C7C5C1] dark:text-[#595959] pointer-events-none"
+                    : "text-foreground",
+                )}
+                size={endTimeValue.length}
+              />
+              <span className="shrink-0 text-[#C7C5C1] dark:text-[#595959]">
+                {formatDuration(event.start, event.end)}
+              </span>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* Date — editable inline input(s), indented to align with time text */}
       <div

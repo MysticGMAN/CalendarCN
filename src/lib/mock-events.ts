@@ -2,7 +2,7 @@ import type {
   CalendarEvent,
   EventColor,
   EventReminder,
-} from "@/components/week-view-types";
+} from "@/types/week-view-types";
 
 function d(month: number, day: number, hour: number, minute = 0): Date {
   return new Date(2026, month - 1, day, hour, minute);

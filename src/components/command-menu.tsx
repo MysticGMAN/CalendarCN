@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/command";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 
-import type { ViewType } from "@/components/week-view-types";
+import type { ViewType } from "@/types/week-view-types";
 
 /** Reusable "Soon" badge for unimplemented command items */
 const SOON_BADGE = (

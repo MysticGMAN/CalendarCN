@@ -24,7 +24,7 @@ import type {
   CalendarEvent,
   ViewSettings,
   ViewType,
-} from "@/components/week-view-types";
+} from "@/types/week-view-types";
 import { SidebarRight } from "@/components/sidebar-right";
 import { MonthView } from "@/components/month-view";
 import {

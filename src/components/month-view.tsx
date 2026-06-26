@@ -15,7 +15,7 @@ import { MonthViewEventBar } from "./month-view-event-bar";
 import { MonthViewEventItem } from "./month-view-event-item";
 import { EventContextMenu } from "./event-context-menu";
 import { CalendarPopoverBoundaryProvider } from "./calendar-popover-context";
-import type { CalendarEvent, ViewSettings } from "./calendar-types";
+import type { CalendarEvent, ViewSettings } from "../types/calendar-types";
 import type { MonthWeekRow } from "@/lib/event-utils";
 
 /** Day name labels for full weeks (Sun–Sat) */
@@ -223,11 +223,11 @@ export function MonthView({
     return events.map((ev) =>
       ev.id === resizeState.eventId
         ? {
-            ...ev,
-            start: resizeState.currentStart,
-            end: resizeState.currentEnd,
-            isAllDay: true,
-          }
+          ...ev,
+          start: resizeState.currentStart,
+          end: resizeState.currentEnd,
+          isAllDay: true,
+        }
         : ev,
     );
   }, [events, isResizing, resizeState]);

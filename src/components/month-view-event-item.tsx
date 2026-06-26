@@ -2,7 +2,7 @@
 
 import { format, isPast } from "date-fns";
 import { cn } from "@/lib/utils";
-import type { CalendarEvent, EventColor } from "./calendar-types";
+import type { CalendarEvent, EventColor } from "../types/calendar-types";
 
 export interface MonthViewEventItemProps {
   event: CalendarEvent;

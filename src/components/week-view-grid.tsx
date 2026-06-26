@@ -14,7 +14,7 @@ import type {
   EventResizeState,
   PositionedEvent,
   WeekViewGridProps,
-} from "./week-view-types";
+} from "../types/week-view-types";
 
 /**
  * Main grid displaying hour/day intersection cells with events

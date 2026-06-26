@@ -21,7 +21,7 @@ import type {
   ViewType,
   WeekDay,
   WeekViewProps,
-} from "./week-view-types";
+} from "../types/week-view-types";
 import { WeekViewAllDayRow } from "./week-view-all-day-row";
 import { CalendarDayHeaders } from "./calendar-day-headers";
 import { WeekViewGrid } from "./week-view-grid";
@@ -283,7 +283,7 @@ export function WeekView({
   const extraScrollDays =
     dayColumnWidth > 0 && BUFFER_STEP > 0
       ? Math.ceil(Math.abs(scrollOffset) / dayColumnWidth / BUFFER_STEP) *
-        BUFFER_STEP
+      BUFFER_STEP
       : 0;
   const dynamicBuffer = BUFFER_DAYS + extraScrollDays;
   const totalDays = dynamicBuffer + VISIBLE_DAYS + dynamicBuffer;

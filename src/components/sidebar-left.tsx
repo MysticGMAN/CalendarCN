@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/tooltip";
 import { eventColorStyles } from "./calendar-event-item";
 import { EventDetailPanel } from "./event-detail-panel";
-import type { CalendarEvent } from "./week-view-types";
+import type { CalendarEvent } from "../types/week-view-types";
 
 interface SidebarLeftProps extends React.ComponentProps<typeof Sidebar> {
   events?: CalendarEvent[];

@@ -19,7 +19,7 @@ import type {
   CalendarEvent,
   PositionedEvent,
   WeekDay,
-} from "@/components/week-view-types";
+} from "@/types/week-view-types";
 
 /** Returns true when a timed event spans across midnight into a different day. */
 export function isMultiDayEvent(event: CalendarEvent): boolean {
@@ -416,13 +416,13 @@ export interface MonthWeekRow {
  */
 export type MonthCellSlot =
   | {
-      type: "event-bar";
-      event: CalendarEvent;
-      colSpan: number;
-      isStart: boolean;
-      roundedLeft: boolean;
-      roundedRight: boolean;
-    }
+    type: "event-bar";
+    event: CalendarEvent;
+    colSpan: number;
+    isStart: boolean;
+    roundedLeft: boolean;
+    roundedRight: boolean;
+  }
   | { type: "event-item"; event: CalendarEvent }
   | { type: "more"; count: number }
   | { type: "spacer" };

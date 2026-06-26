@@ -10,7 +10,7 @@ import {
   startOfDay,
 } from "date-fns";
 import { cn } from "@/lib/utils";
-import type { CalendarEvent, EventColor } from "./calendar-types";
+import type { CalendarEvent, EventColor } from "../types/calendar-types";
 import type { MonthCellSlot } from "@/lib/event-utils";
 import { isMultiDayEvent } from "@/lib/event-utils";
 import { Popover, PopoverAnchor } from "@/components/ui/popover";
@@ -99,21 +99,21 @@ export function MonthViewDayCell({
   const selectedCellEvent =
     selectedEventId && isSidebarOpen === false && !dragEventId && !resizeEventId
       ? (() => {
-          for (const slot of barSlots) {
-            if (
-              slot.type === "event-bar" &&
-              slot.isStart &&
-              slot.event.id === selectedEventId &&
-              isSameDay(startOfDay(slot.event.start), date)
-            )
-              return slot.event;
-          }
-          for (const slot of eventSlots) {
-            if (slot.type === "event-item" && slot.event.id === selectedEventId)
-              return slot.event;
-          }
-          return null;
-        })()
+        for (const slot of barSlots) {
+          if (
+            slot.type === "event-bar" &&
+            slot.isStart &&
+            slot.event.id === selectedEventId &&
+            isSameDay(startOfDay(slot.event.start), date)
+          )
+            return slot.event;
+        }
+        for (const slot of eventSlots) {
+          if (slot.type === "event-item" && slot.event.id === selectedEventId)
+            return slot.event;
+        }
+        return null;
+      })()
       : null;
 
   const showPlaceholder =
@@ -132,11 +132,11 @@ export function MonthViewDayCell({
   const placeholderSpan = dragEvent
     ? isMultiDay
       ? differenceInCalendarDays(
-          dragEvent.isAllDay
-            ? addDays(startOfDay(dragEvent.end), 1)
-            : dragEvent.end,
-          dragEvent.start,
-        )
+        dragEvent.isAllDay
+          ? addDays(startOfDay(dragEvent.end), 1)
+          : dragEvent.end,
+        dragEvent.start,
+      )
       : 1
     : 1;
 
@@ -169,9 +169,9 @@ export function MonthViewDayCell({
             todayDate
               ? "bg-primary text-primary-foreground hover:bg-primary/80"
               : cn(
-                  "hover:bg-accent",
-                  isAdjacentMonth ? "text-muted-foreground" : "text-foreground",
-                ),
+                "hover:bg-accent",
+                isAdjacentMonth ? "text-muted-foreground" : "text-foreground",
+              ),
           )}
         >
           {isFirstOfMonth && (

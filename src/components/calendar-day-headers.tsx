@@ -2,7 +2,7 @@
 
 import { isSameDay } from "date-fns";
 import { cn } from "@/lib/utils";
-import type { WeekViewDayColumnsProps } from "./week-view-types";
+import type { WeekViewDayColumnsProps } from "../types/week-view-types";
 
 /**
  * Gets the browser's timezone abbreviation
@@ -52,8 +52,8 @@ export function CalendarDayHeaders({
               "flex items-center justify-center py-2 text-sm",
               day.isToday ? "gap-0.5 " : "gap-0",
               highlightedDate &&
-                isSameDay(day.date, highlightedDate) &&
-                "column-highlight",
+              isSameDay(day.date, highlightedDate) &&
+              "column-highlight",
             )}
           >
             <span
@@ -103,8 +103,8 @@ export function CalendarDayHeaders({
               "flex items-center justify-center py-2 text-sm",
               day.isToday ? "gap-0.5 " : "gap-0",
               highlightedDate &&
-                isSameDay(day.date, highlightedDate) &&
-                "column-highlight",
+              isSameDay(day.date, highlightedDate) &&
+              "column-highlight",
             )}
           >
             <span

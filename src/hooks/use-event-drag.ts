@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   CalendarEvent,
   EventDragState,
-} from "@/components/week-view-types";
+} from "@/types/week-view-types";
 
 interface UseEventDragOptions {
   hourHeight: number;

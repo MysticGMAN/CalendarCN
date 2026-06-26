@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AllDayResizeState,
   CalendarEvent,
-} from "@/components/week-view-types";
+} from "@/types/week-view-types";
 
 interface UseAllDayResizeOptions {
   days: Date[];
@@ -154,11 +154,11 @@ export function useAllDayResize({
         isResizing: true,
         ...(resize.edge === "move"
           ? {
-              clientX: e.clientX,
-              clientY: e.clientY,
-              cursorOffsetX: resize.cursorOffsetX,
-              cursorOffsetY: resize.cursorOffsetY,
-            }
+            clientX: e.clientX,
+            clientY: e.clientY,
+            cursorOffsetX: resize.cursorOffsetX,
+            cursorOffsetY: resize.cursorOffsetY,
+          }
           : {}),
       });
     };

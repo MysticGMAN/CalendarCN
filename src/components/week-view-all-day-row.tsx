@@ -8,7 +8,7 @@ import { useCallback } from "react";
 import { calculateAllDayEventRows } from "@/lib/event-utils";
 import { AllDayEventItem } from "./calendar-event-item";
 import { useCalendarPopoverBoundary } from "./calendar-popover-context";
-import type { CalendarEvent, WeekViewAllDayRowProps } from "./week-view-types";
+import type { CalendarEvent, WeekViewAllDayRowProps } from "../types/week-view-types";
 
 const ALL_DAY_EVENT_HEIGHT = 24;
 const ALL_DAY_ROW_GAP = 2;
@@ -50,9 +50,9 @@ export function WeekViewAllDayRow({
   const eventRows =
     visibleStartIndex != null
       ? allEventRows.filter(
-          ({ startColumn, endColumn }) =>
-            endColumn >= visibleStartIndex && startColumn <= visibleEnd,
-        )
+        ({ startColumn, endColumn }) =>
+          endColumn >= visibleStartIndex && startColumn <= visibleEnd,
+      )
       : allEventRows;
   const maxRow =
     eventRows.length > 0 ? Math.max(...eventRows.map((r) => r.row)) + 1 : 0;
@@ -93,8 +93,8 @@ export function WeekViewAllDayRow({
                       "border-border border-l first:border-l-0 h-full",
                       isWeekend && "bg-calendar-weekend",
                       highlightedDate &&
-                        isSameDay(day.date, highlightedDate) &&
-                        "column-highlight",
+                      isSameDay(day.date, highlightedDate) &&
+                      "column-highlight",
                     )}
                   />
                 );

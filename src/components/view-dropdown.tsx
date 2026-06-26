@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 
-import type { ViewSettings, ViewType } from "@/components/week-view-types";
+import type { ViewSettings, ViewType } from "@/types/week-view-types";
 
 /** Display labels for each view type */
 const VIEW_LABELS: Record<ViewType, string> = {
@@ -32,10 +32,10 @@ const VIEW_OPTIONS: Array<{
   label: string;
   shortcuts: Array<string>;
 }> = [
-  { value: "day", label: "Day", shortcuts: ["1", "or", "D"] },
-  { value: "week", label: "Week", shortcuts: ["0", "or", "W"] },
-  { value: "month", label: "Month", shortcuts: ["M"] },
-];
+    { value: "day", label: "Day", shortcuts: ["1", "or", "D"] },
+    { value: "week", label: "Week", shortcuts: ["0", "or", "W"] },
+    { value: "month", label: "Month", shortcuts: ["M"] },
+  ];
 
 /** Number-of-days options for the submenu */
 const DAYS_OPTIONS = [2, 3, 4, 5, 6, 7, 8, 9] as const;

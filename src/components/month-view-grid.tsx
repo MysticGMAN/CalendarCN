@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import { startOfDay } from "date-fns";
 import { cn } from "@/lib/utils";
-import type { CalendarEvent } from "./calendar-types";
+import type { CalendarEvent } from "../types/calendar-types";
 import type { MonthWeekRow } from "@/lib/event-utils";
 import { calculateMonthCellLayout, getMonthSlotCount } from "@/lib/event-utils";
 import { MonthViewDayCell } from "./month-view-day-cell";
@@ -124,8 +124,8 @@ export function MonthViewGrid({
             const visibleDays = showWeekends
               ? weekRow.days
               : weekRow.days.filter(
-                  (d) => d.date.getDay() !== 0 && d.date.getDay() !== 6,
-                );
+                (d) => d.date.getDay() !== 0 && d.date.getDay() !== 6,
+              );
 
             const weekNumberCol = showWeekNumbers ? "2rem " : "";
             const dayCols = `repeat(${columnCount}, minmax(0, 1fr))`;

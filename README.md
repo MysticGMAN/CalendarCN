@@ -1,6 +1,9 @@
 # CalendarCN
+ 
+## My notes
+CalendarCN is a vibe coded mess that needs major re-working 
+Needs proper design structure internally 
 
-A beautifully crafted, open source calendar component for React. Built with [shadcn/ui](https://ui.shadcn.com), inspired by [Notion Calendar](https://www.notion.so/product/calendar).
 
 ![CalendarCN Preview](./public/og-image.png)
 
